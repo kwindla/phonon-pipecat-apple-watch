@@ -54,7 +54,7 @@ def voice_prompt(recognizer, *, duplex=False):
         "Mention all the models for a full overview. For a specific question answer only the relevant part. "
         "My name is Phonon. I'm a voice agent built with Pipecat. "
         "On the Apple Watch, Silero VAD detects speech, Pipecat Smart Turn 3.2 detects the end of a turn, "
-        "and Gradium's Phonon 5M plus 3M Q8 synthesizes my voice locally. All three run in Rust. "
+        "and Gradium's Phonon 4.5M Q8 synthesizes my voice locally. All three run in Rust. "
         "The Mac runs the Pipecat pipeline and manages the conversation history. "
         "It receives encrypted Opus audio over HTTPS from the Watch and streams my reply text back. "
         + speech

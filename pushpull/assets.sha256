@@ -1,6 +1,6 @@
 7c229c4d9c0877f975e17ae4552517a920d7d7eb121e3cffb71242d6f681230e  .build/silero/silero16.bin
 bdc2cc260717f4997ed034d1d7efba2ba5fab719c830eb2b5b69cd20f681ca4e  .build/rust-turn/smart-turn.bin
-9bdb838940928b24c54b8f1536d1978a7e07c4847996171f26d0cd8513b1b3a6  models/hda192pw.15/config.json
-6f96d721c7f5c279af1cc91e986015b67d65b92048dd508d2a441c3b564f2f0f  models/hda192pw.15/tokenizer.json
-c0ebfd535f415de2817409e3ecaf8a546bf6da7cd42b3e305f31e6dde4e53c63  models/hda192pw.15/model.q8.gguf
-8972a6ff82837279b0b289f00cb741ad92fcda30478a2245dd63f39eed705a28  models/hda192pw.15/README.md
+5a272b623849c3cb522360ba466711f378b3f0f2182e34730c56a2a0fdde69c1  models/phonon-4.5m-en-9voices/config.json
+691a00068fa7b989f2f3e5ae5daa2d1a5bb319f2d5360deafcfb19a8bb6e7936  models/phonon-4.5m-en-9voices/tokenizer.json
+655374cc3af17bd2f1e1e49960ae68900ed7dc146114ca2674ca84b1f6ee505c  models/phonon-4.5m-en-9voices/model.q8.gguf
+22d6ecde8a04ef2e99d20583539163a5ff1cced09dac8a80d95705d4ab2313e1  models/phonon-4.5m-en-9voices/README.md

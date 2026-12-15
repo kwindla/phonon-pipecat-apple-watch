@@ -14,9 +14,6 @@ uv pip check --python "$py"
 "$py" smartturn/pack.py
 "$py" silero/pack.py
 shasum -a 256 -c pushpull/assets.sha256
-dir=.build/Models/hda192pw.15
-mkdir -p "$dir"
-cp models/hda192pw.15/{config.json,tokenizer.json,model.q8.gguf,README.md} "$dir/"
 mkdir -p .build/opus
 archive=.build/sysctl.crate
 if [[ ! -f $archive ]]; then

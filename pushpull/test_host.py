@@ -143,7 +143,7 @@ class Instructions(unittest.TestCase):
             "Linux",
             "Nemotron",
             "PhoneLLM",
-            "Phonon",
+            "Phonon 4.5M",
             "Reuben",
         ):
             self.assertIn(part, prompt)

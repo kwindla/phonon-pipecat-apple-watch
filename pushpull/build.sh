@@ -2,11 +2,21 @@
 set -euo pipefail
 umask 077
 cd "$(dirname "$0")/.."
-mkdir -p .build/push/Models
-mkdir -p .build/push/Models/hda192pw.15
-cp .build/Models/hda192pw.15/{README.md,config.json,tokenizer.json,model.q8.gguf} .build/push/Models/hda192pw.15/
-sed -n 's|  models/|  .build/push/Models/|p' pushpull/assets.sha256 | shasum -a 256 -c - >/dev/null
-[[ $(find .build/push/Models -type f | wc -l) -eq 4 ]] && [[ -z $(find .build/push/Models -type l -print -quit) ]] || exit 1
+# Only stage the four pinned files, even when the HF download includes a cache.
+model=phonon-4.5m-en-9voices
+resources=.build/push/resources/Models
+verify_models() {
+  local root=$1
+  [[ -d "$root" && ! -L "$root" && -z $(find "$root" -type l -print -quit) &&
+     $(find "$root" -type f | wc -l) -eq 4 ]] || {
+    echo "Expected only the four Phonon release files in $root" >&2
+    exit 1
+  }
+  sed -n "s|  models/|  $root/|p" pushpull/assets.sha256 | shasum -a 256 -c - >/dev/null
+}
+mkdir -p "$resources/$model"
+cp "models/$model/"{README.md,config.json,tokenizer.json,model.q8.gguf} "$resources/$model/"
+verify_models "$resources"
 case "${1:-}" in
  sim) sdk=watchsimulator; dest='generic/platform=watchOS Simulator'; flags=(CODE_SIGNING_ALLOWED=NO) ;;
  device) sdk=watchos; dest='generic/platform=watchOS'
@@ -20,6 +30,7 @@ out=".build/push/$sdk"
 xcodebuild -quiet -project pushpull/PushPull.xcodeproj -scheme PushPull -configuration Release \
  -derivedDataPath "$out" -destination "$dest" "${flags[@]}" build
 app="$out/Build/Products/Release-$sdk/PushPull.app"
+verify_models "$app/Models"
 if [[ $sdk == watchos ]]; then codesign --verify --strict --deep "$app"; fi
 test ! -f "$app/Relay.json"
 echo "$app"

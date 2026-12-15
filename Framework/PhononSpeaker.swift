@@ -5,9 +5,9 @@ import WatchKit
 
 @_implementationOnly import CPhonon
 
-private let models = ["hda192pw.15"]
-private let labels = ["5M + 3M"]
-private let voices = [("Reuben", "CF0NgaMwHMMrHZn0")]
+private let models = ["phonon-4.5m-en-9voices"]
+private let labels = ["Phonon 4.5M"]
+private let voices = [("Reuben", "CF0NgaMwHMMrHZn0.ba7a5a45@300")]
 
 private final class Stream: @unchecked Sendable {
   let data = NSMutableData(length: speech_bytes())!
@@ -19,7 +19,7 @@ private final class Stream: @unchecked Sendable {
   // One thread owns synthesis. The C queue publishes frames atomically to the audio thread.
   init(_ model: Int, _ preset: Int, root: URL) {
     dir = root.appendingPathComponent(models[model]).path
-    voice = model == 0 ? voices[preset].1 + ".ba7a5a45@300" : ""
+    voice = voices[preset].1
     _ = speech_init(data.mutableBytes)
   }
   var q: UnsafeMutablePointer<SpeechQueue> {
