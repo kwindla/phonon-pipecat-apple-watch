@@ -1,6 +1,6 @@
-# Phonon on Apple Watch
+# Gradium Phonon on Apple Watch
 
-Phonon Chat is a full-duplex voice assistant that runs [Gradium Phonon 4.5M](https://huggingface.co/gradium/phonon-4.5m-en-9voices), Silero VAD, and Pipecat Smart Turn locally on Apple Watch. **Voice-to-voice latency averaged 1.11 seconds in a two-turn Watch test.**
+Phonon Chat is a full-duplex voice assistant that runs [Gradium Phonon 4.5M](https://huggingface.co/gradium/phonon-4.5m-en-9voices), Silero VAD, and Pipecat Smart Turn locally on Apple Watch. **Median voice-to-voice latency was 1,079 ms across 15 completed replies.**
 
 All three models run in Rust on the Watch. Silero detects speech, Smart Turn determines when the speaker has finished, and Phonon converts the reply text into speech.
 
@@ -10,23 +10,27 @@ A Mac runs the Pipecat pipeline and coordinates two models on an **NVIDIA GeForc
 
 ## Voice-to-voice latency budget
 
-We measured two consecutive replies on a physical Apple Watch running build 12. The number beside **Speaking** measures time from the estimated end of the user’s speech to the first audio samples Phonon generates. Both replies played without gaps.
+We measured 15 completed replies across four conversations on a physical Apple Watch running build 12. We excluded two interrupted replies. The time beside **Speaking** runs from the estimated end of the user’s speech to the first audio samples Phonon generates.
 
-| Stage | Turn 1 | Turn 2 |
+| Stage | P50 | Max |
 | --- | ---: | ---: |
 | Trailing silence required by Smart Turn | 200 ms | 200 ms |
-| Watch audio buffering, frame alignment, and scheduling | 93 ms | 82 ms |
-| Smart Turn inference and delivery of the decision | 177 ms | 192 ms |
-| Final Opus encoding on the Watch | 11 ms | 19 ms |
-| HTTPS transfer and request handling for the first reply | 311 ms | 157 ms |
-| Decryption and Opus decoding on the Mac | 6 ms | 6 ms |
+| Watch audio buffering, frame alignment, and scheduling | 143 ms | 206 ms |
+| Smart Turn inference and delivery of the decision | 186 ms | 194 ms |
+| Final Opus encoding on the Watch | 12 ms | 19 ms |
+| HTTPS transfer and request handling for the first reply | 236 ms | 311 ms |
+| Decryption and Opus decoding on the Mac | 6 ms | 8 ms |
 | Nemotron 3 transcription through Pipecat | 80 ms | 352 ms |
-| PhoneLLM Mini generation through the first complete clause | 115 ms | 142 ms |
-| Watch handoff to the speech synthesizer | 8 ms | 3 ms |
-| Phonon synthesis to the first audio samples | 32 ms | 40 ms |
-| **Total to first generated audio** | **1,033 ms** | **1,194 ms** |
+| PhoneLLM Mini generation through the first complete clause | 132 ms | 172 ms |
+| Watch handoff to the speech synthesizer | 3 ms | 13 ms |
+| Phonon synthesis to the first audio samples | 56 ms | 122 ms |
+| **Total to first generated audio** | **1,079 ms** | **1,210 ms** |
+| Audio rendering overhead | 49 ms | 81 ms |
+| **Total to first rendered audio** | **1,121 ms** | **1,243 ms** |
 
-The Watch streams encrypted audio while the user speaks, so the budget counts only work remaining after speech ends. We estimate transfer and buffering times by subtracting measured processing intervals. Each row is rounded independently. The audio engine began rendering the replies 55 ms and 49 ms after Phonon generated the first samples. We did not measure acoustic onset.
+The Watch streams encrypted audio while the user speaks, so the budget counts only work remaining after speech ends. We estimate transfer and buffering times by subtracting measured processing intervals. We calculate the median (P50) and maximum independently for each row, so the stage values may not add up to the totals.
+
+The final row measures when the Watch audio engine began rendering the reply. We did not measure acoustic onset.
 
 <p align="center">
   <a href="https://www.youtube.com/shorts/nFyd0yUzfco">
