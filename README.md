@@ -4,7 +4,7 @@ Phonon Chat is a full-duplex voice assistant that runs [Gradium Phonon 4.5M](htt
 
 All three models run in Rust on the Watch. Silero detects speech, Smart Turn determines when the speaker has finished, and Phonon converts the reply text into speech.
 
-A Mac runs the Pipecat pipeline and coordinates two models on an **NVIDIA GeForce RTX 5090**. NVIDIA Nemotron 3 ASR transcribes each utterance, and Pipecat PhoneLLM Mini streams its response. The Watch begins synthesizing the first complete clause while PhoneLLM Mini generates the rest of the reply.
+A Mac runs the Pipecat pipeline and coordinates two models on an **NVIDIA GeForce RTX 5090**. [NVIDIA Nemotron 3 ASR](https://github.com/NVIDIA/NeMo-Speech.cpp/blob/main/docs/asr/models.md#nemotron-speech-streaming-06b-cache-aware-rnnt "NVIDIA’s English streaming ASR model on GitHub") transcribes each utterance, and [Pipecat PhoneLLM Mini](https://github.com/pipecat-ai/realtime-context-standard-demo/blob/e83510bc9cadc76e8aa21a564c7f83a13581020f/server/bot.py#L217-L230 "Pipecat’s PhoneLLM Mini integration example on GitHub") streams its response. The Watch begins synthesizing the first complete clause while PhoneLLM Mini generates the rest of the reply.
 
 **[Phonon Apple Watch skill](skills/phonon-watch/SKILL.md)** · Use `$phonon-watch` in Codex to build, test, and debug the voice assistant. [Watch the demo](https://www.youtube.com/shorts/nFyd0yUzfco) or [install the skill](#install-the-skill).
 
@@ -68,7 +68,7 @@ We wanted the Watch to decide when you finished speaking even when the network s
 
 1. **Apple Watch** runs Apple voice processing for echo control and Rust inference for Silero VAD and Pipecat Smart Turn v3.2. Smart Turn sees 200 ms of real trailing silence. During playback the app gives echo cancellation 500 ms to settle before accepting interruptions.
 2. **Watch to Mac** streams encrypted 20 ms Opus packets through an ngrok HTTPS tunnel while you speak. Only the final authenticated message of an accepted turn releases the audio key. The relay can observe timing and traffic sizes.
-3. **Mac** decodes the accepted turn and feeds it to a Pipecat pipeline. Over private SSH forwards, NVIDIA Nemotron 3 Speech English 0.6B Q8 on a Linux GPU transcribes the utterance. PhoneLLM Mini Alpha 2 RC3 NVFP4 receives text with up to six previous exchanges and streams its answer.
+3. **Mac** decodes the accepted turn and feeds it to a Pipecat pipeline. Over private SSH forwards, [NVIDIA Nemotron 3 Speech English 0.6B Q8](https://huggingface.co/nvidia/nemotron-speech-streaming-en-0.6b) on a Linux GPU transcribes the utterance. [PhoneLLM Mini Alpha 2](https://huggingface.co/pipecat-ai/phonellm-mini-alpha-2-nvfp4 "PhoneLLM Mini Alpha 2 NVFP4 model card") RC3 NVFP4 receives text with up to six previous exchanges and streams its answer.
 4. **Mac to Watch** returns committed clauses over encrypted HTTPS as the Watch requests them. The Watch starts speaking before the whole answer is ready. Phonon uses the built-in Reuben voice and streams 24 kHz mono PCM to the speaker through Gradium’s [Rust inference engine](https://github.com/gradium-ai/xn-ptts).
 
 ## Phonon model
