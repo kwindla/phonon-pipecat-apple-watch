@@ -1,0 +1,4 @@
+module WatchOpus {
+  header "Voice.h"
+  export *
+}

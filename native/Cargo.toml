@@ -1,0 +1,14 @@
+[package]
+name = "watchphonon"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+ptts = { version = "=0.8.5", features = ["hf", "accelerate"] }
+xn = "=0.2.15"
+
+[patch.crates-io]
+sysctl = { path = "../.build/sysctl" }

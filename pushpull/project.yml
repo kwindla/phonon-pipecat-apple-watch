@@ -1,0 +1,63 @@
+name: PushPull
+options:
+  deploymentTarget:
+    watchOS: "11.0"
+settings:
+  base:
+    ARCHS: arm64
+    SWIFT_VERSION: "5.0"
+    SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) PUSH_PULL"
+    CODE_SIGN_STYLE: Automatic
+    GENERATE_INFOPLIST_FILE: YES
+targets:
+  PhononKit:
+    type: framework
+    platform: watchOS
+    sources:
+      - path: ../Framework
+        excludes: [CPhonon]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.example.PhononKit
+        MACH_O_TYPE: staticlib
+        DEFINES_MODULE: YES
+        SKIP_INSTALL: YES
+        SWIFT_INCLUDE_PATHS: "$(SRCROOT)/../Framework/CPhonon"
+  PushPull:
+    type: application
+    platform: watchOS
+    sources:
+      - path: App
+      - path: ../Watch/VoiceEncoder.swift
+      - path: ../Watch/OpusLicense.txt
+      - path: ../Watch/DirectTrust.swift
+      - path: ../smartturn/SmartTurn.swift
+      - path: ../silero/Silero.swift
+      - path: ../callcheck/App/StreamStartup.swift
+      - path: ../endpoint/Detector.swift
+      - path: ../endpoint/Trace.swift
+      - path: ../endpoint/Microphone.swift
+      - path: ../.build/push/Models
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - target: PhononKit
+        embed: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.example.PhononChat.sim
+        PRODUCT_BUNDLE_IDENTIFIER[sdk=watchos*]: $(PHONON_WATCH_BUNDLE_ID)
+        INFOPLIST_FILE: Info.plist
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "Send encrypted speech to your Mac through ngrok. A remote Nemotron server transcribes completed turns and PhoneLLM receives text. Optional Gradium mode sends speech to the cloud."
+        INFOPLIST_KEY_CFBundleDisplayName: Phonon Chat
+        INFOPLIST_KEY_WKApplication: YES
+        INFOPLIST_KEY_WKWatchOnly: YES
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "11"
+        TARGETED_DEVICE_FAMILY: "4"
+        OTHER_LDFLAGS: "$(inherited) -lwatchphonon -lopus -lwatch_smart_turn -lwatch_silero -framework Accelerate"
+        SWIFT_INCLUDE_PATHS: "$(SRCROOT)/../native/WatchOpus $(SRCROOT)/../native/smart-turn/include $(SRCROOT)/../native/silero/include"
+        LIBRARY_SEARCH_PATHS[sdk=watchsimulator*]: "$(SRCROOT)/../native/target/aarch64-apple-watchos-sim/release $(SRCROOT)/../.build/opus/watchsimulator $(SRCROOT)/../native/smart-turn/target/aarch64-apple-watchos-sim/release $(SRCROOT)/../native/silero/target/aarch64-apple-watchos-sim/release"
+        LIBRARY_SEARCH_PATHS[sdk=watchos*]: "$(SRCROOT)/../native/target/aarch64-apple-watchos/release $(SRCROOT)/../.build/opus/watchos $(SRCROOT)/../native/smart-turn/target/aarch64-apple-watchos/release $(SRCROOT)/../native/silero/target/aarch64-apple-watchos/release"
+    scheme:
+      gatherCoverageData: false

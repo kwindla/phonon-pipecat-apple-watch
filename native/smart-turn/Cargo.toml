@@ -1,0 +1,11 @@
+[package]
+name = "watch_smart_turn"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+rustfft = { version = "=6.4.1", default-features = false, features = ["neon"] }

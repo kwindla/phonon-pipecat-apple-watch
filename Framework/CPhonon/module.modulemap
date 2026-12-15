@@ -1,0 +1,4 @@
+module CPhonon {
+    header "Bridge.h"
+    export *
+}

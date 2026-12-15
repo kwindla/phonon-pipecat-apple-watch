@@ -1,0 +1,4 @@
+module WatchSmartTurn {
+  header "SmartTurn.h"
+  export *
+}

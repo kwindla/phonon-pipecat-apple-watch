@@ -1,0 +1,4 @@
+interface:
+  display_name: "Phonon on Apple Watch"
+  short_description: "Build and test the Phonon Watch voice agent"
+  default_prompt: "Use $phonon-watch to verify foreground voice chat on a watchOS simulator with local fixtures."

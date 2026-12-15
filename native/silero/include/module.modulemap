@@ -1,0 +1,4 @@
+module WatchSilero {
+  header "Silero.h"
+  export *
+}
