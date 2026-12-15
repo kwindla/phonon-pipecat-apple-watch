@@ -2,6 +2,16 @@
 
 **[Phonon Apple Watch skill](skills/phonon-watch/SKILL.md)** · Use `$phonon-watch` in Codex to build a voice agent, verify interruptions in the simulator, diagnose a Watch that won’t reconnect, or trace latency from speech to first audio.
 
+<p align="center">
+  <a href="https://www.youtube.com/shorts/nFyd0yUzfco">
+    <img src="https://i.ytimg.com/vi/nFyd0yUzfco/oar2.jpg" width="200" alt="Phonon speaking on Apple Watch with live microphone, Silero and Smart Turn traces">
+    <br>
+    <strong>▶ Watch Phonon Chat on Apple Watch · 1:17</strong>
+  </a>
+</p>
+
+## Install the skill
+
 Install the skill from the project root. This creates a link so updates follow the checkout and leaves any existing installation alone.
 
 ```bash
